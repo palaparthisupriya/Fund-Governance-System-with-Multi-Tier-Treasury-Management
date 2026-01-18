@@ -1,57 +1,114 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+## DAO Governance System
+## Overview
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+This project implements a Decentralized Autonomous Organization (DAO) governance system with multi-tier treasury management, weighted voting, delegation, timelock, and role-based access control.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Key features:
+.Proposal creation with stake requirements
 
-## Project Overview
+.Weighted voting with delegation support
 
-This example project includes:
+.Timelock for proposal execution
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+.Role-based access control (Proposer, Executor, Guardian)
 
-## Usage
+.Multi-category treasury management (High-Conviction, Experimental, Operational)
 
-### Running Tests
+.Comprehensive test coverage
 
-To run all the tests in the project, execute the following command:
+## Project Structure
+contracts/
+├─ access/
+│  └─ AccessControl.sol
+├─ governance/
+│  └─ DAOGovernance.sol
+├─ treasury/
+│  └─ Treasury.sol
+├─ utils/
+│  └─ VotingPowerCalculator.sol
+├─ Timelock.sol
 
-```shell
+interfaces/
+├─ IGovernance.sol
+├─ ITreasury.sol
+
+scripts/
+├─ deploy.ts
+├─ seed-state.ts
+
+test/
+├─ governance.test.ts
+├─ treasury.test.ts
+├─ voting.test.ts
+├─ timelock.test.ts
+
+.env.example
+hardhat.config.ts
+README.md
+
+## Requirements
+
+Node.js >= 18
+
+npm >= 9
+
+Hardhat >= 3.0
+
+TypeScript
+
+## Setup Instructions
+
+Clone repository
+
+git clone
+cd cryptoventures-dao
+
+
+## Install dependencies
+
+npm install
+
+
+## Configure environment
+
+Copy .env.example to .env
+
+cp .env.example .env
+
+
+S## et values for:
+
+DAO_ADDRESS=
+TREASURY_ADDRESS=
+RPC_URL=http://127.0.0.1:8545
+DEPLOYER_PRIVATE_KEY=<your_local_private_key>
+
+## Deployment
+
+Start Hardhat local blockchain
+
+npx hardhat node
+
+
+## Deploy contracts
+
+npx hardhat run scripts/deploy.ts --network localhost
+
+
+## This will deploy:
+
+Treasury with initial balance of 1000 ETH
+
+DAOGovernance connected to Treasury
+
+Seed sample state (members, proposals, votes, delegation)
+
+npx hardhat run scripts/seed-state.ts --network localhost
+
+## Testing
 npx hardhat test
-```
 
-You can also selectively run the Solidity or `mocha` tests:
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+Run the full test suite:
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+npx hardhat test
